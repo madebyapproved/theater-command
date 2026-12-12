@@ -26,3 +26,7 @@ Next trace boot reads through the filesystem and inventory INI, WND, W3D, map, t
 ## Standalone audit · 2026-12-12
 
 [Static startup audit](STARTUP_AUDIT.md) and reproducible CSV generator added on audit/standalone-boot against 6a2f540. The legacy contract has 30 archives and 16 entry checks. The C++ scan produced 327 distinct normalized candidates. These are unverified until traced at runtime. Next instrument file lookup and directory enumeration, then validate original configuration in a clean profile. No live site or engine behavior changed.
+
+### Startup tracing
+
+Added an opt-in startup file trace and tested both compile modes with native C++ test providers. See the [trace instructions](STARTUP_AUDIT.md#startup-trace-instrumentation). No trace from a running WebAssembly engine yet. Next build the diagnostic variant on a case-sensitive filesystem, exercise original package loading and collect the first observed failure. The public build is unchanged.

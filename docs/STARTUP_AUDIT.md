@@ -30,3 +30,15 @@ Paths below are relative to WebAssembly unless prefixed with G for GeneralsMD/Co
 2. Use a clean browser profile and an original development package. Track creator, source, license, conversion method and checksum for every file. Keep the legacy ownership and validation path intact.
 3. Record the earliest failed read and distinguish optional probes from fatal loads. Test missing, malformed and valid original configuration. Verify parsed values and the next subsystem reached.
 4. Resolve data-driven references for maps, WND layouts, W3D meshes, materials, textures, fonts and sound. Only mark standalone boot verified after clean-profile launch, correct rendering and input without retail files.
+
+## Startup trace instrumentation
+
+The diagnostic build records read opens and directory listing contributions only during GameEngine::runNextInitStep on its own thread. It excludes existence probes, direct provider calls, other threads and later match loading. The option defaults to OFF. Build in a separate case-sensitive checkout with the project's pinned Emscripten activated. From WebAssembly run
+
+```sh
+TC_TRACE_STARTUP_FILES=ON CNC_BUILD_DIR=build/trace CNC_DIST_DIR=build/trace-dist CNC_PORT_THREADS=1 CNC_BUILD_TARGETS=cnc-port bash tools/build_wasm.sh
+```
+
+Capture stderr lines beginning with TC_BOOT. The tab-separated fields are marker, numeric InitSession step, operation, provider, count and normalized path. Read count indicates successful open. List count is the number of new unique names contributed by that provider. Zero additions may mean duplicates. Only relative paths under Data, Art, Maps and Window are shown. Treat diagnostic logs as local because asset names may be user-authored. No file payloads are logged.
+
+Run `python3 WebAssembly/tools/test_startup_trace.py` from the repository root. This compiles the actual two lookup methods with test providers. It does not boot the game or validate Emscripten output.

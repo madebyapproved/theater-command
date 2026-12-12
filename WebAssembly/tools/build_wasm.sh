@@ -29,6 +29,7 @@ cmake_args=(
   -S "${wasm_dir}"
   -B "${build_dir}"
   -DCMAKE_BUILD_TYPE="${build_type}"
+  -DTC_TRACE_STARTUP_FILES="${TC_TRACE_STARTUP_FILES:-OFF}"
 )
 
 if [[ "${build_type}" == "Release" || -n "${CNC_DIST_DIR:-}" ]]; then

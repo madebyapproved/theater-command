@@ -27,6 +27,9 @@
 // Author: Michael S. Booth, April 2001
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
+#ifdef TC_TRACE_STARTUP_FILES
+#include "Common/StartupFileTrace.h"
+#endif
 
 #include "Common/ActionManager.h"
 #include "Common/AudioAffect.h"
@@ -384,6 +387,9 @@ Bool GameEngine::runNextInitStep( void )
 	if( s == NULL )
 		return FALSE;
 
+#ifdef TC_TRACE_STARTUP_FILES
+	StartupFileTrace::Scope traceScope(s->step);
+#endif
 	if( s->step < InitSession::INIT_STEP_TAIL )
 	{
 	try {

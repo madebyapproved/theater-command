@@ -6,6 +6,11 @@ if(NOT EMSCRIPTEN)
   message(FATAL_ERROR "Configure this target with emcmake cmake from Emscripten.")
 endif()
 
+option(TC_TRACE_STARTUP_FILES "Log virtual file requests during engine startup" OFF)
+if(TC_TRACE_STARTUP_FILES)
+  add_compile_definitions(TC_TRACE_STARTUP_FILES=1)
+endif()
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
