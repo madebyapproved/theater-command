@@ -25,7 +25,7 @@ const repoRoot = resolve(wasmRoot, "..");
 const outputRoot = resolve(process.argv[2] || join(wasmRoot, "pages-dist"));
 const runtimeDist = resolve(process.env.PAGES_RUNTIME_DIST
   || join(wasmRoot, "pages-build/dist-threaded-release"));
-const defaultSourceUrl = "https://github.com/Agusx1211/NewShoes";
+const defaultSourceUrl = "https://github.com/madebyapproved/theater-command";
 const sourceUrl = String(process.env.PAGES_SOURCE_URL || defaultSourceUrl);
 const requestedMeasurementId = String(process.env.GA_MEASUREMENT_ID || "").trim();
 const measurementId = /^G-[A-Z0-9]+$/.test(requestedMeasurementId) ? requestedMeasurementId : "";

@@ -16,6 +16,18 @@ current.reviewedAt = "2026-07-14";
 for (const capability of current.capabilities) capability.reviewedAt = "2026-07-14";
 validatePublicProjectContent(current, { now: new Date("2026-08-01T12:00:00Z") });
 const generated = renderGeneratedProjectFiles(current);
+assert.equal(current.site.canonicalUrl, "https://madebyapproved.github.io/theater-command/");
+assert.equal(current.site.repositoryUrl, "https://github.com/madebyapproved/theater-command");
+assert.equal(current.capabilities.find(({ id }) => id === "standalone-skirmish")?.status, "planned");
+for (const file of ["project.md", "llms.txt"]) {
+  assert.ok(generated[file].includes(current.site.agentBoundary), file);
+  assert.ok(generated[file].includes(`${current.site.canonicalUrl}harness/build-info.json`), file);
+}
+assert.match(generated["project.md"], /cannot play the canvas/);
+assert.match(generated["project.md"], /does not include retail game archives/);
+assert.ok(generated["project.md"].length >= 10 * 1024);
+assert.ok(generated["llms.txt"].length <= 12 * 1024);
+assert.ok(generated["sitemap.xml"].includes(`<loc>${current.site.canonicalUrl}project.md</loc>`));
 
 assert.equal(nextReviewDue(current), "2026-10-12");
 assert.deepEqual(Object.keys(generated).sort(), [
@@ -25,7 +37,7 @@ assert.deepEqual(Object.keys(generated).sort(), [
   "robots.txt",
   "sitemap.xml",
 ]);
-assert.match(generated["llms.txt"], /^# Project New Shoes\n/);
+assert.match(generated["llms.txt"], /^# Theater Command\n/);
 assert.match(generated["project.md"], /## Guidance for web agents/);
 assert.match(generated["project.md"], /\*\*Status: Experimental\.\*\*/);
 assert.equal(JSON.parse(generated["project-info.json"]).publication.nextReviewDue, "2026-10-12");
@@ -40,6 +52,7 @@ function invalid(mutator, message) {
   );
 }
 
+invalid((candidate) => { candidate.capabilities[0].reviewedAt = "2026-04-01"; }, /older than/);
 invalid((candidate) => { candidate.schema = "unknown"; }, /schema/);
 invalid((candidate) => { candidate.reviewedAt = "2026-08-02"; }, /future/);
 invalid((candidate) => { candidate.capabilities[0].status = "complete"; }, /supported status/);
