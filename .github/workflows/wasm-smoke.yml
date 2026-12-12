@@ -1,6 +1,7 @@
 name: WebAssembly Smoke
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - ".github/workflows/wasm-smoke.yml"
