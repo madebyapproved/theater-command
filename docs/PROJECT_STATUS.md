@@ -22,3 +22,7 @@
 The inherited launcher requires both games. The 30 entries in [the archive contract](../WebAssembly/harness/launcher-archive-specs.js) describe legacy import only. No original gameplay assets have been added. See [asset policy](../WebAssembly/ASSETS.md), [UI provenance](../WebAssembly/harness/assets/README.md) and [license](../LICENSE.md). No prior audit kit is assumed available.
 
 Next trace boot reads through the filesystem and inventory INI, WND, W3D, map, terrain, texture, audio and language dependencies. Record origin, license and conversion evidence for each new asset. Build a clean-profile original map test with one selectable USA command center, dozer and Abrams before expanding. Verify native controls and simulation through the real engine. Preserve ownership checks for legacy import.
+
+## Standalone audit · 2026-12-12
+
+[Static startup audit](STARTUP_AUDIT.md) and reproducible CSV generator added on audit/standalone-boot against 6a2f540. The legacy contract has 30 archives and 16 entry checks. The C++ scan produced 327 distinct normalized candidates. These are unverified until traced at runtime. Next instrument file lookup and directory enumeration, then validate original configuration in a clean profile. No live site or engine behavior changed.
