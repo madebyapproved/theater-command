@@ -14,3 +14,7 @@
 The inherited launcher requires both games. The 30 entries in [the archive contract](../WebAssembly/harness/launcher-archive-specs.js) describe legacy import only. No original gameplay assets have been added. See [asset policy](../WebAssembly/ASSETS.md), [UI provenance](../WebAssembly/harness/assets/README.md) and [license](../LICENSE.md). No prior audit kit is assumed available.
 
 Next trace boot reads through the filesystem and inventory INI, WND, W3D, map, terrain, texture, audio and language dependencies. Record origin, license and conversion evidence for each new asset. Build a clean-profile original map test with one selectable USA command center, dozer and Abrams before expanding. Verify native controls and simulation through the real engine. Preserve ownership checks for legacy import.
+
+## Verification log
+
+[PR #1](https://github.com/madebyapproved/theater-command/pull/1) at 37c0bec passed local release checks and [compiled on Linux](https://github.com/madebyapproved/theater-command/actions/runs/49026620001). The artifact audit caught missing web-agent guidance in project.md. The follow-up renders the same boundary in both generated guides and tests both before compilation. Check the PR and Pages runs above for final results.

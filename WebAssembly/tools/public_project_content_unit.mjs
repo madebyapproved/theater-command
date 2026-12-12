@@ -19,6 +19,12 @@ const generated = renderGeneratedProjectFiles(current);
 assert.equal(current.site.canonicalUrl, "https://madebyapproved.github.io/theater-command/");
 assert.equal(current.site.repositoryUrl, "https://github.com/madebyapproved/theater-command");
 assert.equal(current.capabilities.find(({ id }) => id === "standalone-skirmish")?.status, "planned");
+for (const file of ["project.md", "llms.txt"]) {
+  assert.ok(generated[file].includes(current.site.agentBoundary), file);
+  assert.ok(generated[file].includes(`${current.site.canonicalUrl}harness/build-info.json`), file);
+}
+assert.match(generated["project.md"], /cannot play the canvas/);
+assert.match(generated["project.md"], /does not include retail game archives/);
 assert.ok(generated["project.md"].length >= 10 * 1024);
 assert.ok(generated["llms.txt"].length <= 12 * 1024);
 assert.ok(generated["sitemap.xml"].includes(`<loc>${current.site.canonicalUrl}project.md</loc>`));

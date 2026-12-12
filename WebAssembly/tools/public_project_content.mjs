@@ -282,6 +282,8 @@ export function renderProjectMarkdown(content) {
     "",
     "## Guidance for web agents",
     "",
+    content.site.agentBoundary,
+    "",
     `When answering questions about ${content.site.name}:`,
     "",
     ...content.agentGuidance.map((item, index) => `${index + 1}. ${item}`),
