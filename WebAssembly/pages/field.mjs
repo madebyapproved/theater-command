@@ -218,6 +218,22 @@ function terrain(scene) {
     );
     ctx.fill();
   }
+  // Tile a road-free version outside the playable sector for wide displays.
+  const outskirts = document.createElement("canvas");
+  outskirts.width = 1024;
+  outskirts.height = 768;
+  outskirts.getContext("2d").drawImage(c, 0, 0, 1024, 768);
+  const dune = new T.CanvasTexture(outskirts);
+  dune.colorSpace = T.SRGBColorSpace;
+  dune.wrapS = dune.wrapT = T.MirroredRepeatWrapping;
+  dune.repeat.set(7, 3);
+  const desert = new T.Mesh(
+    new T.PlaneGeometry(896, 288),
+    new T.MeshStandardMaterial({ map: dune }),
+  );
+  desert.rotation.x = -pi / 2;
+  desert.position.y = -0.05;
+  scene.add(desert);
   ctx.save();
   ctx.translate(1024, 768);
   ctx.scale(16, 16);
@@ -362,6 +378,13 @@ function terrain(scene) {
       z = -13 + Math.floor(i / 3) * 1.4;
     part(props, 0x71744e, x, 0.55, z, 1.3, 1.1, 1.35);
     part(props, 0xc5b186, x, 0.56, z, 0.14, 1.15, 1.39);
+  }
+  for (let i = 0; i < 260; i++) {
+    const x = random() * 256 - 128;
+    const z = random() * 148 - 74;
+    if (Math.abs(x) < 62 && Math.abs(z) < 46) continue;
+    const r = 3 + random() * 12;
+    part(props, sample(rock), x, 0, z, r, r * 0.75, r, stone);
   }
   batch(props);
 }
