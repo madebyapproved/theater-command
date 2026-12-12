@@ -1,6 +1,16 @@
 # Theater Command status
 
-## 2026-12-12 · Engine preview live
+## 2026-12-12 · Ridge Line standalone scenario
+
+[Play Ridge Line](https://madebyapproved.github.io/theater-command/ridge.html) · [Controls, asset register and tests](RIDGE_LINE.md) · [Current deployed commit](https://madebyapproved.github.io/theater-command/harness/build-info.json) · [Pages workflow](https://github.com/madebyapproved/theater-command/actions/workflows/pages.yml)
+
+The first playable milestone uses original scenario logic compiled into the same cnc-port WebAssembly module. This approach was approved to allow immediate play while full native data work remains open. The legacy launcher is still accessible. No retail import is needed for Ridge Line.
+
+- Implemented a desert map, HQ, dozer, factory, supply route, armor and scout production, selection, group orders, radar, enemy waves, win/loss and restart.
+- Tested from the feature branch based on 6a2f540. Local threaded release, native simulation outcomes, dependency audit, Pages guards and Chrome factory-to-victory, restart and idle defeat flows passed. Confirm the current public revision using the links above.
+- Next collect play feedback and improve steering, presentation and balance. The original NewShoes match path still needs independently authored data and validation. No native parity, multiplayer or completed faction roster is claimed.
+
+## Earlier engine preview
 
 [Project brief](THEATER_COMMAND.md) · [Pages runs](https://github.com/madebyapproved/theater-command/actions/workflows/pages.yml) · [Live launcher](https://madebyapproved.github.io/theater-command/) · [Deployed revision](https://madebyapproved.github.io/theater-command/harness/build-info.json)
 
@@ -17,8 +27,16 @@
 - Merged branch `fix/pages-review` updated fork discovery, public capability evidence and legal links. Review again by 2027-03-12. Keep the 90-day check. Run `npm run check:pages` in WebAssembly. Use a case-sensitive checkout for engine builds.
 - Release acceptance requires threaded CI, exact artifact audit, Chromium isolation and a live check matching the published revision. Check the links above for changes since this snapshot.
 
-## Standalone work remains blocked on original data
+## Full native conversion still needs original data
 
-The inherited launcher requires both games. The 30 entries in [the archive contract](../WebAssembly/harness/launcher-archive-specs.js) describe legacy import only. No original gameplay assets have been added. See [asset policy](../WebAssembly/ASSETS.md), [UI provenance](../WebAssembly/harness/assets/README.md) and [license](../LICENSE.md). No prior audit kit is assumed available.
+The inherited launcher requires both games. The 30 entries in [the archive contract](../WebAssembly/harness/launcher-archive-specs.js) describe legacy import only. Ridge Line content is independent of that archive inventory. See [asset policy](../WebAssembly/ASSETS.md), [UI provenance](../WebAssembly/harness/assets/README.md) and [license](../LICENSE.md). No prior audit kit is assumed available.
 
 Next trace boot reads through the filesystem and inventory INI, WND, W3D, map, terrain, texture, audio and language dependencies. Record origin, license and conversion evidence for each new asset. Build a clean-profile original map test with one selectable USA command center, dozer and Abrams before expanding. Verify native controls and simulation through the real engine. Preserve ownership checks for legacy import.
+
+## Standalone audit · 2026-12-12
+
+[Static startup audit](STARTUP_AUDIT.md) and reproducible CSV generator added on audit/standalone-boot against 6a2f540. The legacy contract has 30 archives and 16 entry checks. The C++ scan produced 327 distinct normalized candidates. These are unverified until traced at runtime. Next instrument file lookup and directory enumeration, then validate original configuration in a clean profile. No live site or engine behavior changed.
+
+### Startup tracing
+
+Added an opt-in startup file trace and tested both compile modes with native C++ test providers. See the [trace instructions](STARTUP_AUDIT.md#startup-trace-instrumentation). No trace from a running WebAssembly engine yet. Next build the diagnostic variant on a case-sensitive filesystem, exercise original package loading and collect the first observed failure. The trace is off in public builds.

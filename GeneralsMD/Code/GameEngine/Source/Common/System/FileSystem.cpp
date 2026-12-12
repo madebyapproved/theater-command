@@ -46,6 +46,9 @@
 //----------------------------------------------------------------------------
 
 #include "PreRTS.h"
+#ifdef TC_TRACE_STARTUP_FILES
+#include "Common/StartupFileTrace.h"
+#endif
 #include "Common/File.h"
 #include "Common/FileSystem.h"
 
@@ -182,11 +185,18 @@ File*		FileSystem::openFile( const Char *filename, Int access )
 		file = TheLocalFileSystem->openFile( filename, access );
 	}
 
+#ifdef TC_TRACE_STARTUP_FILES
+	const bool localHit = file != NULL;
+#endif
 	if ( (TheArchiveFileSystem != NULL) && (file == NULL) )
 	{
 		file = TheArchiveFileSystem->openFile( filename );
 	}
 
+#ifdef TC_TRACE_STARTUP_FILES
+	if (access & File::READ)
+		StartupFileTrace::record("read", localHit ? "local" : file ? "archive" : "miss", filename, file ? 1 : 0);
+#endif
 	return file;
 }
 
@@ -224,8 +234,18 @@ Bool FileSystem::doesFileExist(const Char *filename) const
 void FileSystem::getFileListInDirectory(const AsciiString& directory, const AsciiString& searchName, FilenameList &filenameList, Bool searchSubdirectories) const
 {
 	USE_PERF_TIMER(FileSystem)
+#ifdef TC_TRACE_STARTUP_FILES
+	const size_t beforeLocal = filenameList.size();
+#endif
 	TheLocalFileSystem->getFileListInDirectory(AsciiString(""), directory, searchName, filenameList, searchSubdirectories);
+#ifdef TC_TRACE_STARTUP_FILES
+	StartupFileTrace::record("list", "local", directory.str(), filenameList.size() - beforeLocal);
+	const size_t beforeArchive = filenameList.size();
+#endif
 	TheArchiveFileSystem->getFileListInDirectory(AsciiString(""), directory, searchName, filenameList, searchSubdirectories);
+#ifdef TC_TRACE_STARTUP_FILES
+	StartupFileTrace::record("list", "archive", directory.str(), filenameList.size() - beforeArchive);
+#endif
 }
 
 //============================================================================

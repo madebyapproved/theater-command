@@ -333,7 +333,8 @@
   },
   "dependencies": {
     "7z-wasm": "1.2.0",
-    "seek-bzip": "2.0.0"
+    "seek-bzip": "2.0.0",
+    "three": "0.160.1"
   },
   "overrides": {
     "sharp": "0.35.3"
