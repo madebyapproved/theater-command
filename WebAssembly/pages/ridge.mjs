@@ -16,24 +16,16 @@ const names = [
   "Scout",
 ];
 const icons = [
-  '<path d="M9 43V23H63V43ZM17 23V9H45V23Z"/><path fill="#233e4b" d="M19 12H43V18H19ZM14 28H58V34H14Z"/><path d="M29 10V2H43V7H29"/>',
-  '<path d="M12 35V22H25V9H46V22L55 25V35Z"/><path fill="#213e49" d="M28 12H43V21H28Z"/><path fill="#edb253" d="M58 17L63 18L67 42H53L58 38Z"/>',
-  '<path d="M6 32L13 24H46L58 32V36H6ZM20 24L24 15H40L46 24ZM39 17H69V20H39Z"/><path fill="#4dc1ed" d="M26 18H35V21H26Z"/>',
-  '<path d="M6 44V19L34 8L64 19V44ZM50 12V4H58V15Z"/><path fill="#26303c" d="M18 44V23H52V44Z"/><path stroke="#a3a993" stroke-width="2" d="M19 28H51M19 34H51"/>',
-  '<path d="M4 33V11H39V33ZM42 33V17H56L66 27V33Z"/><circle cx="15" cy="37" r="6"/><circle cx="53" cy="37" r="6"/>',
-  '<path d="M8 33L13 17H41L49 24L62 27V35H8Z"/><path fill="#203c42" d="M28 19H40L45 25H28Z"/>',
   '<path d="M11 21H45L34 10H44L62 25L44 40H34L45 29H11Z"/>',
   '<path d="M24 8H47L56 17V34L47 43H24L15 34V17Z" fill="#dc815c"/><path fill="#26313b" d="M23 22H48V29H23Z"/>',
   '<path d="M8 24L24 16L50 24V32L24 25L8 32ZM22 15L39 7L64 15V23L39 16L22 23Z"/>',
 ];
 function icon(i) {
-  const tracks = [1, 2, 5].includes(i)
-    ? '<rect x="9" y="32" width="46" height="10" rx="5" fill="#111e24"/><path stroke="#89989a" stroke-width="5" stroke-dasharray="5 3" d="M14 37H52"/>'
-    : "";
+  if (i < 6)
+    return '<img alt="" draggable="false" src="' + scene.portraits[i] + '">';
   return (
     '<svg viewBox="0 0 72 50" aria-hidden="true"><ellipse cx="36" cy="43" rx="32" ry="4" fill="#15212a80"/><g fill="#e5d3ab" stroke="#172831" stroke-width=".8">' +
-    icons[i] +
-    tracks +
+    icons[i - 6] +
     "</g></svg>"
   );
 }
@@ -153,12 +145,14 @@ function cancel() {
   ghost = null;
   drag = null;
   $("drag").style.display = "none";
+  delete root.dataset.intent;
   root.style.cursor = "default";
   lastUI = "";
 }
 function select(list, center = false) {
   follow = false;
   cancel();
+  groundClick = null;
   selected = new Set(list.map((u) => u.id));
   if (center && list.length) focus(list[0].x, list[0].z);
   beep();
@@ -299,22 +293,15 @@ function panel() {
   }
 }
 function radar() {
-  ctx.fillStyle = "#203435";
+  ctx.drawImage(scene.terrainMap, 288, 304, 1472, 928, 0, 0, 368, 232);
+  ctx.fillStyle = "#0c222ac4";
   ctx.fillRect(0, 0, 368, 232);
-  ctx.strokeStyle = "#405556";
+  ctx.strokeStyle = "#9dc5bc39";
   ctx.lineWidth = 1;
   for (let x = 0; x <= 368; x += 29) {
     ctx.strokeRect(x, 0, 29, 232);
     ctx.strokeRect(0, x, 368, 29);
   }
-  ctx.strokeStyle = "#867653";
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.moveTo(0, 148);
-  ctx.lineTo(132, 140);
-  ctx.lineTo(216, 96);
-  ctx.lineTo(368, 85);
-  ctx.stroke();
   for (const v of units) {
     const w = v.k === 0 ? 20 : v.k === 3 ? 15 : 10;
     ctx.fillStyle = v.side
@@ -324,29 +311,26 @@ function radar() {
         : "#50cafe";
     ctx.fillRect(184 + 4 * v.x - w / 2, 116 + 4 * v.z - w / 2, w, w);
   }
-  const a = scene.point(0, 0),
-    b = scene.point(root.clientWidth, root.clientHeight);
   ctx.strokeStyle = "#ffda89";
   ctx.lineWidth = 2;
-  ctx.strokeRect(
-    184 + a.x * 4,
-    116 + a.z * 4,
-    4 * (b.x - a.x),
-    4 * (b.z - a.z),
-  );
+  ctx.beginPath();
+  const w = root.clientWidth,
+    h = root.clientHeight;
+  for (const [x, y] of [
+    [0, 0],
+    [w, 0],
+    [w, h],
+    [0, h],
+  ]) {
+    const p = scene.point(x, y);
+    ctx.lineTo(184 + p.x * 4, 116 + p.z * 4);
+  }
+  ctx.closePath();
+  ctx.stroke();
 }
 function hit(x, y) {
-  const size = root.clientHeight / view.zoom;
-  return units
-    .filter((u) => u.screen)
-    .map((u) => ({
-      u,
-      r:
-        Math.hypot(u.screen.x - x, u.screen.y - y) /
-        Math.max(13, size * ([0, 3].includes(u.k) ? 3.45 : 1.75)),
-    }))
-    .sort((a, b) => a.r - b.r)
-    .find((o) => o.r < 1)?.u;
+  const id = scene.pick(x, y);
+  return units.find((u) => u.id === id);
 }
 function command(p, v) {
   follow = false;
@@ -383,42 +367,194 @@ function place(p) {
     beep(700);
   } else message("Site blocked. Use clear ground within 21 units of your HQ.");
 }
-root.oncontextmenu = map.oncontextmenu = (e) => e.preventDefault();
-root.onpointerdown = (e) => {
-  if (paused) return;
-  root.setPointerCapture(e.pointerId);
-  drag = {
-    x: e.clientX,
-    y: e.clientY,
-    button: e.button,
-    cx: view.x,
-    cz: view.z,
-    touch: e.pointerType === "touch",
-  };
+const layout = $("layout"),
+  hints = $("hints");
+let pointer,
+  lastClick,
+  zoomGoal,
+  edgeX = 0,
+  edgeY = 0;
+const alternate = () => layout.value === "alternate";
+try {
+  if (localStorage.getItem("ridge.mouse") === "alternate")
+    layout.value = "alternate";
+} catch {}
+function explain() {
+  hints.innerHTML = alternate()
+    ? "<b>Left / right</b> Select / give orders<br><b>Map left / right</b> Jump / give orders"
+    : "<b>Left click</b> Select, move or attack<br><b>Right click</b> Cancel or deselect<br><b>Map left / right</b> Give orders / jump";
+}
+const doubleMove = $("doubleMove");
+try {
+  doubleMove.checked = localStorage.getItem("ridge.doubleMove") === "yes";
+} catch {}
+doubleMove.onchange = () => {
+  try {
+    localStorage.setItem("ridge.doubleMove", doubleMove.checked ? "yes" : "no");
+  } catch {}
 };
-root.onpointermove = (e) => {
-  if (paused) return;
-  const x = e.clientX,
-    y = e.clientY,
-    p = scene.point(x, y);
-  if (mode === "build")
+let groundClick;
+layout.onchange = () => {
+  explain();
+  try {
+    localStorage.setItem("ridge.mouse", layout.value);
+  } catch {}
+};
+explain();
+function resetPointer() {
+  groundClick = pointer = lastClick = null;
+  edgeX = edgeY = 0;
+}
+window.addEventListener("pointermove", (e) => {
+  if (paused || e.pointerType !== "mouse") return;
+  const edge = (n, max) => (n < 3 ? -1 : n >= max - 3 ? 1 : 0);
+  edgeX = edge(e.clientX, innerWidth);
+  edgeY = edge(e.clientY, innerHeight);
+});
+document.documentElement.onpointerleave = resetPointer;
+function pan(dt) {
+  const held = (a, b) => Number(keys.has(a) || keys.has(b));
+  let x = held("d", "arrowright") - held("a", "arrowleft"),
+    z = held("s", "arrowdown") - held("w", "arrowup");
+  if (!drag) {
+    x += edgeX;
+    z += edgeY;
+  }
+  if (drag?.moved && drag.button === 2 && pointer) {
+    // Rapid scroll is a velocity relative to the press, normalized to 800x600.
+    const dx = pointer.x - drag.x,
+      dy = pointer.y - drag.y;
+    const gain = (1 + 0.25 / Math.max(1, Math.hypot(dx, dy))) / 50;
+    x = ((dx * 800) / innerWidth) * gain;
+    z = ((dy * 600) / innerHeight) * gain;
+  }
+  if (x || z) {
+    follow = false;
+    const a = view.angle,
+      s = Math.sin(a),
+      c = Math.cos(a),
+      step = (dt * 26 * view.zoom) / 33;
+    focus(view.x + step * (c * x + s * z), view.z + step * (c * z - s * x));
+  }
+  if (zoomGoal !== undefined && view.zoom !== zoomGoal) {
+    view.zoom += (zoomGoal - view.zoom) * (1 - Math.exp(-15 * dt));
+    if (Math.abs(zoomGoal - view.zoom) < 0.03) view.zoom = zoomGoal;
+    scene.resize();
+  }
+}
+function hover() {
+  if (!pointer) return;
+  const { x, y } = pointer;
+  if (mode === "build") {
+    const p = scene.point(x, y);
     ghost = {
       x: p.x,
       z: p.z,
       valid: !!order(active()[0]?.id || 0, 6, p.x, p.z),
     };
+  }
   const v = hit(x, y);
-  root.style.cursor = mode || v?.side ? "crosshair" : v ? "pointer" : "default";
+  const s = active(),
+    leader = s[0];
+  const intent =
+    drag?.moved && drag.button !== 0
+      ? "scroll"
+      : mode === "build"
+        ? ghost.valid
+          ? "build"
+          : "invalid"
+        : mode === "attack"
+          ? "attack"
+          : mode === "rally"
+            ? "rally"
+            : v?.side
+              ? s.some(fighter)
+                ? "attack"
+                : "invalid"
+              : v?.k === 3 && v.progress < 1 && leader?.k === 1
+                ? "build"
+                : v
+                  ? "select"
+                  : !leader
+                    ? "idle"
+                    : leader.k === 4
+                      ? "invalid"
+                      : mobile(leader)
+                        ? "move"
+                        : "rally";
+  if (root.dataset.intent !== intent) {
+    root.dataset.intent = intent;
+    root.style.cursor = cursors[intent];
+  }
+}
+function cursor(color, path) {
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><path stroke="#07101d" stroke-width="5" fill="none" d="' +
+    path +
+    '"/><path stroke="' +
+    color +
+    '" stroke-width="2" fill="none" d="' +
+    path +
+    '"/></svg>';
+  return (
+    'url("data:image/svg+xml,' + encodeURIComponent(svg) + '") 16 16, crosshair'
+  );
+}
+const cursors = {
+  idle: "default",
+  scroll: "grabbing",
+  move: cursor("#86ff83", "M5 15L16 5L27 15M5 24L16 14L27 24"),
+  select: cursor(
+    "#87eaff",
+    "M5 13V5H13M19 5H27V13M27 19V27H19M13 27H5V19M14 16H18",
+  ),
+  attack: cursor(
+    "#ff6549",
+    "M16 6A10 10 0 1 0 16.01 6M16 2V12M16 20V30M2 16H12M20 16H30",
+  ),
+  invalid: cursor("#ff6549", "M16 5A11 11 0 1 0 16.01 5M8 8L24 24"),
+  build: cursor("#adff90", "M4 15L16 5L28 15M7 14V26H25V14M16 13V23M11 18H21"),
+  rally: cursor("#ffda78", "M11 28V4L25 10L11 16M5 28H17"),
+};
+root.oncontextmenu = map.oncontextmenu = (e) => e.preventDefault();
+root.onpointerleave = () => {
+  if (!drag) {
+    pointer = null;
+    ghost = null;
+  }
+};
+root.onpointerdown = (e) => {
+  if (paused || drag || e.button > 2) return;
+  e.preventDefault();
+  root.setPointerCapture(e.pointerId);
+  pointer = { x: e.clientX, y: e.clientY };
+  drag = {
+    ...pointer,
+    id: e.pointerId,
+    button: e.button,
+    time: e.timeStamp,
+    angle: view.angle,
+    anchor: scene.point(pointer.x, pointer.y),
+    touch: e.pointerType === "touch",
+  };
+};
+root.onpointermove = (e) => {
+  if (paused || (drag && drag.id !== e.pointerId)) return;
+  const x = e.clientX,
+    y = e.clientY;
+  pointer = { x, y };
   if (!drag) return;
   const dx = x - drag.x,
     dy = y - drag.y;
-  if (Math.hypot(dx, dy) > 6) drag.moved = true;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) > (drag.touch ? 6 : 4))
+    drag.moved = true;
   if (!drag.moved) return;
-  if (drag.touch || drag.button !== 0) {
+  if (drag.touch) {
     follow = false;
-    const a = scene.point(drag.x, drag.y);
-    focus(drag.cx + a.x - p.x, drag.cz + a.z - p.z);
-  } else
+    const p = scene.point(x, y);
+    focus(view.x + drag.anchor.x - p.x, view.z + drag.anchor.z - p.z);
+  } else if (drag.button === 1) view.angle = drag.angle + dx * 0.01;
+  else if (drag.button === 0 && !mode)
     Object.assign($("drag").style, {
       display: "block",
       left: Math.min(x, drag.x) + "px",
@@ -427,9 +563,57 @@ root.onpointermove = (e) => {
       height: Math.abs(dy) + "px",
     });
 };
-root.onpointercancel = cancel;
+function boxSelect(d, x, y, add) {
+  const list = own().filter(
+    (u) =>
+      u.screen &&
+      (u.screen.x - x) * (u.screen.x - d.x) <= 0 &&
+      (u.screen.y - y) * (u.screen.y - d.y) <= 0,
+  );
+  const movers = list.filter(mobile);
+  if (movers.length)
+    select([...(add ? active().filter(mobile) : []), ...movers]);
+  else if (list.length === 1 && !add) select(list);
+}
+function pick(v, e) {
+  const twice =
+    !e.ctrlKey &&
+    e.shiftKey === lastClick?.shift &&
+    lastClick?.id === v.id &&
+    e.timeStamp - lastClick.time < 500;
+  lastClick = twice ? null : { id: v.id, time: e.timeStamp, shift: e.shiftKey };
+  if (!mobile(v)) {
+    select([v]);
+    return;
+  }
+  const s = e.shiftKey ? active().filter(mobile) : [];
+  if (twice) {
+    select([
+      ...s,
+      ...own().filter(
+        (u) =>
+          u.k === v.k &&
+          (e.altKey ||
+            (u.screen &&
+              u.screen.x >= 0 &&
+              u.screen.x < root.clientWidth &&
+              u.screen.y >= 0 &&
+              u.screen.y < root.clientHeight)),
+      ),
+    ]);
+  } else
+    select(
+      e.shiftKey && selected.has(v.id)
+        ? s.filter((u) => u.id !== v.id)
+        : [...s, v],
+    );
+}
+root.onpointercancel = () => {
+  cancel();
+  resetPointer();
+};
 root.onpointerup = (e) => {
-  if (!drag || paused) return;
+  if (!drag || drag.id !== e.pointerId || paused) return;
   const d = drag;
   drag = null;
   $("drag").style.display = "none";
@@ -437,50 +621,79 @@ root.onpointerup = (e) => {
     y = e.clientY,
     p = scene.point(x, y),
     v = hit(x, y);
-  if (d.moved) {
-    if (!d.touch && d.button === 0) {
-      const list = own().filter(
-        (u) =>
-          mobile(u) &&
-          u.screen &&
-          (u.screen.x - x) * (u.screen.x - d.x) <= 0 &&
-          (u.screen.y - y) * (u.screen.y - d.y) <= 0,
-      );
-      select(list.some(fighter) ? list.filter(fighter) : list);
+  if (d.moved || d.button === 1) {
+    lastClick = null;
+    if (!d.touch && d.button === 0 && !mode) boxSelect(d, x, y, e.shiftKey);
+    if (d.button === 1 && !d.moved && e.timeStamp - d.time < 167) {
+      view.angle = 0;
+      zoomGoal = defaultZoom();
     }
     return;
   }
-  if (d.button === 2 && mode) {
-    cancel();
+  const classic = d.touch || !alternate();
+  if (d.button === 2 && (mode || classic)) {
+    lastClick = null;
+    if (mode) cancel();
+    else select([]);
     return;
   }
-  if (mode === "build") {
-    place(p);
+  const orders = classic || d.button === 2;
+  const resume =
+    orders && v?.k === 3 && v.progress < 1 && active().some((u) => u.k === 1);
+  if (!mode && d.button === 0 && v && !v.side && (!resume || e.shiftKey)) {
+    pick(v, e);
     return;
   }
-  if (mode || d.button === 2 || v?.side || (d.touch && !v)) command(p, v);
-  else if (v)
-    select(e.shiftKey && fighter(v) ? [...active().filter(fighter), v] : [v]);
-  else select([]);
+  lastClick = null;
+  const ground =
+    orders && !mode && !v && doubleMove.checked && active().some(fighter);
+  if (
+    ground &&
+    groundClick &&
+    e.timeStamp - groundClick.time < 500 &&
+    Math.max(Math.abs(x - groundClick.x), Math.abs(y - groundClick.y)) <= 4
+  ) {
+    mode = "attack";
+    groundClick = null;
+  } else groundClick = ground ? { x, y, time: e.timeStamp } : null;
+  if (mode === "build") place(p);
+  else if (mode || (orders && selected.size)) command(p, v);
+  else if (!e.shiftKey) select([]);
 };
+const defaultZoom = () => (innerWidth < 650 ? 43 : 33);
 root.onwheel = (e) => {
   if (paused) return;
   e.preventDefault();
-  view.zoom = clamp(view.zoom * Math.exp(e.deltaY * 0.001), 18, 62);
-  scene.resize();
+  zoomGoal = clamp(
+    (zoomGoal ?? view.zoom) *
+      Math.exp(e.deltaY * (e.deltaMode ? 0.035 : 0.001)),
+    18,
+    62,
+  );
 };
 map.onpointerdown = (e) => {
+  if (paused || e.button === 1) return;
+  e.preventDefault();
   follow = false;
   const r = map.getBoundingClientRect(),
     x = 92 * ((e.clientX - r.left) / r.width - 0.5),
     z = 58 * ((e.clientY - r.top) / r.height - 0.5);
-  if (e.button === 2) command({ x, z });
+  if (mode && e.button === 2) cancel();
+  else if (mode === "build") return;
+  else if (
+    mode ||
+    (selected.size &&
+      e.pointerType !== "touch" &&
+      e.button === (alternate() ? 2 : 0))
+  )
+    command({ x, z });
   else focus(x, z);
 };
 $("home").onclick = () => action("base");
 $("army").onclick = armor;
 function showMenu() {
   paused = true;
+  resetPointer();
   cancel();
   keys.clear();
   menu.hidden = false;
@@ -494,7 +707,7 @@ function showMenu() {
       ? "Red headquarters destroyed. The ridge is yours."
       : result < 0
         ? "Blue headquarters lost. Build a factory early and send four vehicles together."
-        : "Press F to select all combat vehicles, then Q to strike the enemy HQ. Right-drag or use WASD to pan. Click the map to jump.";
+        : "Press F to select all combat vehicles, then Q to strike the enemy HQ. Right-drag or use WASD to pan. Double-click a unit to select its type. Shift-click toggles membership.";
   start.textContent = result ? "Play again" : "Resume";
   $("restart").hidden = !!result;
 }
@@ -514,7 +727,8 @@ function begin(reset = false) {
     groups = {};
     begun = true;
     marker = null;
-    view.zoom = innerWidth < 650 ? 43 : 33;
+    view.angle = 0;
+    view.zoom = zoomGoal = defaultZoom();
     scene.resize();
     focus(-25, 5);
     select(own().filter((u) => u.k === 1));
@@ -563,12 +777,7 @@ function frame(now) {
       acc -= 0.05;
     }
     snapshot();
-    const held = (a, b) => Number(keys.has(a) || keys.has(b));
-    focus(
-      view.x + dt * 26 * (held("d", "arrowright") - held("a", "arrowleft")),
-      view.z + dt * 26 * (held("s", "arrowdown") - held("w", "arrowup")),
-    );
-    if (keys.size) follow = false;
+    pan(dt);
     if (follow) {
       const lead = active().find(fighter);
       if (lead) focus(lead.x + 5, lead.z);
@@ -582,6 +791,7 @@ function frame(now) {
   }
   if (!paused || !begun || result) {
     scene.draw(units, selected, dt, ghost, marker, !begun);
+    if (!paused) hover();
     radar();
     panel();
   }
@@ -608,8 +818,9 @@ async function boot() {
   });
   runtime._tc_begin();
   snapshot();
-  focus(-35, 5);
-  view.zoom = 24;
+  focus(-36, 5);
+  view.angle = 0.83;
+  view.zoom = 21;
   scene.resize();
   start.disabled = false;
   start.textContent = "Start skirmish  ›";

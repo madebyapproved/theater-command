@@ -10,12 +10,14 @@
 
 | Control | Action |
 | --- | --- |
-| Left click or drag | Select a unit, building or group. Shift-click adds a combat vehicle. |
-| Right click | Move, target an opponent or set a production rally point. Right-click an unfinished factory with a dozer to resume construction. |
-| Advance | Move while stopping to engage enemies in range. |
-| WASD, arrows or right drag | Pan the camera and stop following an assault. |
-| Mouse wheel | Change zoom. |
-| Map | Click to pan or right-click to order a move. |
+| Classic (default) | Left-click to select, move, attack, set a rally point or resume an unfinished factory with a dozer. Right-click cancels a pending command or clears selection. |
+| Alternate | Left-click selects or clears on empty ground. Right-click gives contextual orders. Change the layout in the briefing or pause menu. This preference persists when browser storage is available. |
+| Both layouts | Left-drag for a group. Shift-click toggles individual vehicles. Shift-drag adds vehicles. Double-click a vehicle for its visible type, or Alt-double-click for its type across the map. |
+| Factory, Advance or Rally button | Left-click a destination or right-click to cancel. Enable double-click attack-move in the menu to use the layout’s order button twice on open ground. |
+| Right drag | Hold away from the starting point to scroll continuously. Return to the anchor or release to stop. |
+| Middle drag / quick click | Rotate / restore default heading and zoom. |
+| Wheel / edges | Zoom / pan. WASD and arrows also pan. |
+| Tactical map | With a selection, the order button gives a destination and the other button jumps. Without a selection, either button jumps. |
 | Ctrl + 1–9, then 1–9 | Assign and recall a group. |
 | H / X | Select home base / stop selected units. |
 | Escape / Space | Cancel the active placement or order mode, otherwise pause or resume. |
@@ -26,12 +28,16 @@ This original scenario shares the threaded cnc-port WebAssembly binary with the 
 
 There is one map and one computer opponent with scheduled waves. Positions are visible to both teams. Units steer locally and may bunch up around obstructions. Production has one slot per building. Matches do not persist after reload. Desktop is the test target. Touch controls are preliminary.
 
+### Mouse reference and gaps
+
+The reference is the repository’s GeneralsMD message stream (SelectionXlat.cpp, CommandXlat.cpp, LookAtXlat.cpp), ControlBarCallback.cpp and OptionsMenu.cpp. Ridge Line defaults to Classic, while the inherited web launcher defaults to Alternate. The standalone input adapter uses browser pointer events and rendered mesh picking. Drag tolerance (4 CSS pixels), double-click time (500 ms), scroll velocity and zoom easing are scenario settings. Native frame timing, retail preferences, forced targeting and waypoint queues have not been reproduced. Verify against a licensed reference session before claiming exact parity.
+
 ## Asset and dependency register
 
 | Material | Source and rights |
 | --- | --- |
 | Terrain, rocks, foliage, vehicles, buildings, effects | Original procedural geometry, palette and seeded surface texture in WebAssembly/pages/field.mjs. Distributed as source under the repository license. |
-| Command icons, sound and interface | Original inline vector drawings, Web Audio oscillators and CSS in WebAssembly/pages/ridge.*. System fonts. No extracted retail data or copied artwork. |
+| Command icons, sound and interface | Original rendered model portraits, vector pointers and action drawings, Web Audio oscillators and CSS in WebAssembly/pages/ridge.*. System fonts. No extracted retail data or copied artwork. |
 | Rendering library | [Three.js 0.160.1](https://www.npmjs.com/package/three/v/0.160.1), pinned in package-lock.json. The release copies three.module.min.js and the [MIT notice](https://madebyapproved.github.io/theater-command/three-LICENSE.txt). |
 | Runtime | See [license](../LICENSE.md), [asset policy](../WebAssembly/ASSETS.md) and [deployment notices](../WebAssembly/pages/legal.html). |
 
@@ -50,4 +56,4 @@ npx playwright install chromium
 python3 -m http.server 8371 --bind 127.0.0.1 -d pages-dist
 ```
 
-From another terminal in WebAssembly run `node harness/ridge_browser_smoke.mjs http://127.0.0.1:8371/ridge.html`. Pass the public game URL instead to verify a deployment. Set RIDGE_BROWSER=chrome to use installed Chrome and RIDGE_SHOTS to an untracked directory to capture screenshots. The test drives actual UI controls, checks isolation, rejects a blocked placement, constructs a factory, produces armor, attacks, verifies victory, restarts and verifies defeat. It takes several minutes.
+From another terminal in WebAssembly run `node harness/ridge_browser_smoke.mjs http://127.0.0.1:8371/ridge.html`. Pass the public game URL instead to verify a deployment. Set RIDGE_BROWSER=chrome to use installed Chrome and RIDGE_SHOTS to an untracked directory to capture screenshots. The test drives actual UI controls, checks isolation, rejects a blocked placement, constructs a factory, produces armor, attacks, verifies victory, restarts and verifies defeat. It takes several minutes. Run `node harness/ridge_mouse_smoke.mjs http://127.0.0.1:8371/ridge.html` for Classic and Alternate gestures, camera outline, selection, map orders and preference persistence.

@@ -148,7 +148,7 @@ h3 small {
   overflow: hidden;
   text-align: center;
 }
-#photo svg {
+#photo :is(svg, img) {
   height: 100%;
   width: 100%;
 }
@@ -182,7 +182,7 @@ h3 small {
   display: grid;
   place-items: center;
 }
-#actions svg {
+#actions :is(svg, img) {
   width: 78px;
   height: 50px;
   background: linear-gradient(150deg, #607980, #202e38);
@@ -353,7 +353,7 @@ a {
     height: 72px;
     font-size: 11px;
   }
-  #actions svg {
+  #actions :is(svg, img) {
     height: 32px;
     width: 95%;
   }
@@ -396,5 +396,42 @@ a {
   }
   article {
     padding-top: 4px;
+  }
+}
+.scheme {
+  color: var(--cyan);
+  font: bold 14px monospace;
+}
+#layout {
+  padding: 5px 12px;
+  margin-left: 8px;
+  background: #132a38;
+  color: white;
+  border: 1px solid #688392;
+  font: inherit;
+}
+.keys {
+  margin: 12px 0;
+  line-height: 1.6;
+}
+@media (pointer: coarse) {
+  .scheme {
+    display: none;
+  }
+}
+
+#photo img,
+#actions img {
+  object-fit: contain;
+  background: #223642;
+}
+.option {
+  display: block;
+  margin: 10px 0;
+  font-size: 12px;
+}
+@media (pointer: coarse) {
+  .option {
+    display: none;
   }
 }

@@ -245,7 +245,7 @@
   },
   "setup": [
     "Open https://madebyapproved.github.io/theater-command/ridge.html and allow the first service worker reload. Select Start skirmish.",
-    "Choose Factory, then place the building on clear ground to the right of your base. Select the completed factory to produce armor. Press F to select combat vehicles and Q to attack the red headquarters.",
+    "Classic uses left-click for orders and right-click to cancel. Choose Factory, then place the building on clear ground to the right of your base. Select the completed factory to produce armor. Press F to select combat vehicles and Q to attack the red headquarters.",
     "The following steps apply only to the separate legacy launcher. Skip them for Ridge Line.",
     "Choose Add Game Folder for a complete English installation. If the browser cannot grant access to a protected Steam folder, use the launcher's compatibility folder picker.",
     "Alternatively, choose Add Disc Images and select the complete Generals and Zero Hour media set together. Do not select only one disc from a multi-disc release.",
@@ -265,7 +265,7 @@
     ]
   },
   "limitations": [
-    "Ridge Line is a single original scenario with simplified movement and an independent control scheme. It has no saves, multiplayer or faction selection.",
+    "Ridge Line is a single original scenario with simplified movement and Classic and Alternate mouse layouts with scenario-specific timing. It has no saves, multiplayer or faction selection.",
     "A successful launcher test does not validate retail gameplay, performance, controls or compatibility with particular packages.",
     "Optional online services are inherited from upstream. Availability and compatibility on this domain are unverified.",
     "Use the fork status document and pull requests for progress. Upstream documentation describes the base port."
