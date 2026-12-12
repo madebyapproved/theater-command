@@ -30,7 +30,7 @@
           width="368"
           height="232"
           id="map"
-          aria-label="Click map to pan"
+          aria-label="Tactical map for orders and camera navigation"
         ></canvas>
       </section>
       <section id="readout">
@@ -61,16 +61,26 @@
           build a factory, then deploy reinforcements before enemy waves break
           through.
         </p>
+        <label class="scheme"
+          >Mouse controls
+          <select id="layout">
+            <option value="classic">Classic</option>
+            <option value="alternate">Alternate</option>
+          </select></label
+        >
+        <label class="scheme option"
+          ><input type="checkbox" id="doubleMove" /> Double-click to
+          attack-move</label
+        >
         <div class="keys">
-          <b>Left click / drag</b> Select units<br /><b>Right click</b> Move or
-          attack<br /><b>WASD / wheel</b> Pan or zoom<br /><b>F / Q</b> Select
-          armor / strike HQ
+          <div id="hints"></div>
+          <b>Right drag</b> Scroll from anchor<br /><b>Middle drag / tap</b>
+          Rotate / reset<br /><b>Wheel / edges</b> Zoom / pan<br /><b>F / Q</b>
+          Select armor / strike HQ
         </div>
         <button id="start" disabled>Loading battlefield…</button>
         <button id="restart" hidden>Restart</button>
-        <small id="version"
-          >Standalone scenario · Original controls and rules</small
-        >
+        <small id="version">Standalone skirmish · Original rules</small>
       </article>
       <div id="legal">
         Modified GPLv3 software · No warranty　<a href="./legal.html">Notices</a

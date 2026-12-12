@@ -1,5 +1,12 @@
 # Theater Command status
 
+## 2026-12-12 · Ridge Line graphics and mouse update
+
+- Based on the shipped standalone scenario from PR #3. Classic is the initial mouse layout. Alternate and double-click attack-move are saved browser preferences. See [controls and verification](RIDGE_LINE.md).
+- Updated procedural terrain, vehicles, structures, contact shadows, portraits, smoke, dust and tactical map. Clicks use mesh intersections. No additional runtime dependencies or retail content.
+- Local Chrome verified both control layouts, rapid scrolling without losing selection, camera rotation/reset, map orders and preferences. Pages checks and both artifact guards passed. Recheck the live build with both Ridge Line browser tests after deployment.
+- Exact retail parity remains open. Compare scroll speed, zoom response, drag tolerance and modifier commands with a licensed reference. The original engine path remains separate.
+
 ## 2026-12-12 · Ridge Line standalone scenario
 
 [Play Ridge Line](https://madebyapproved.github.io/theater-command/ridge.html) · [Controls, asset register and tests](RIDGE_LINE.md) · [Current deployed commit](https://madebyapproved.github.io/theater-command/harness/build-info.json) · [Pages workflow](https://github.com/madebyapproved/theater-command/actions/workflows/pages.yml)
