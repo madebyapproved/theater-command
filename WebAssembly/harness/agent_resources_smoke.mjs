@@ -2,11 +2,11 @@ export async function verifyAgentResources(page) {
   const report = await page.evaluate(async () => {
     const root = new URL("../", document.baseURI);
     const specifications = [
-      ["llms.txt", "text/plain", "# Project New Shoes"],
+      ["llms.txt", "text/plain", "# Theater Command"],
       ["project.md", "text/markdown", "## Guidance for web agents"],
       ["project-info.json", "application/json", "project-new-shoes/public-project/v1"],
-      ["robots.txt", "text/plain", "Sitemap: https://newshoes.gg/sitemap.xml"],
-      ["sitemap.xml", "application/xml", "<loc>https://newshoes.gg/project.md</loc>"],
+      ["robots.txt", "text/plain", "Sitemap: https://madebyapproved.github.io/theater-command/sitemap.xml"],
+      ["sitemap.xml", "application/xml", "<loc>https://madebyapproved.github.io/theater-command/project.md</loc>"],
     ];
     const resources = [];
     for (const [name, expectedType, marker] of specifications) {
@@ -46,8 +46,8 @@ export async function verifyAgentResources(page) {
     }
   });
   if (discoveryInvalid
-      || report.structured?.name !== "Project New Shoes"
-      || report.structured?.softwareHelp !== "https://newshoes.gg/project.md"
+      || report.structured?.name !== "Theater Command"
+      || report.structured?.softwareHelp !== "https://madebyapproved.github.io/theater-command/project.md"
       || report.resources.some((resource) => !resource.ok
         || !resource.type.startsWith(resource.expectedType)
         || !resource.markerFound

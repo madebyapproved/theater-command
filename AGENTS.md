@@ -1,5 +1,20 @@
 # AGENTS.md
 
+## Theater Command fork
+
+Read [the project brief](docs/THEATER_COMMAND.md) and [current status](docs/PROJECT_STATUS.md)
+before work. Update status with evidence, commit and build links, open risks and the
+next action at each handoff. The brief governs original content and product goals.
+The NewShoes project state below describes the inherited engine only.
+
+For this fork, use madebyapproved/theater-command and its main branch as the
+integration base. Issues are disabled as of the initial handoff. Use fork pull
+requests and the status file for tracking. Do not open upstream changes for fork
+work. Use a dedicated branch, retain the review and authorship rules below and
+obtain explicit authorization for account fallback, merging and publication.
+Review public facts for the fork site in WebAssembly/pages/project-content.json.
+Preserve the upstream engineering, verification and licensing guidance below.
+
 ## Project state
 
 Project New Shoes runs the original Command & Conquer: Generals / Zero Hour C++

@@ -1,5 +1,5 @@
 const BUILD_INFO_URL = new URL("./build-info.json", import.meta.url);
-const PROJECT_URL = "https://github.com/Agusx1211/NewShoes";
+const PROJECT_URL = "https://github.com/madebyapproved/theater-command";
 
 function appendChangelogEntry(list, entry) {
   const item = document.createElement("li");

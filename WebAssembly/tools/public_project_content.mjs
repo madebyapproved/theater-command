@@ -178,8 +178,8 @@ function evidenceUrl(content, path) {
 
 export function renderLlmsText(content) {
   const resources = Object.fromEntries(content.resources.map((resource) => [resource.name, resource]));
-  const primary = ["Play Project New Shoes", "Complete project guide", "Machine-readable project facts", "Deployed build metadata", "License and notices"];
-  const official = ["Source repository", "Current issues", "Release changelog", "Architecture", "Asset setup"];
+  const primary = ["Engine preview", "Complete project guide", "Machine-readable project facts", "Deployed build metadata", "License and notices"];
+  const official = ["Source repository", "Pull requests", "Project status", "Release changelog", "Architecture", "Asset setup"];
   return [
     `# ${content.site.name}`,
     "",
@@ -282,7 +282,7 @@ export function renderProjectMarkdown(content) {
     "",
     "## Guidance for web agents",
     "",
-    "When answering questions about Project New Shoes:",
+    `When answering questions about ${content.site.name}:`,
     "",
     ...content.agentGuidance.map((item, index) => `${index + 1}. ${item}`),
     "",
@@ -354,9 +354,9 @@ export function renderDiscoveryHead(content, { prefix }) {
     `    <meta property="og:url" content="${escapeHtml(content.site.canonicalUrl)}">`,
     `    <meta property="og:image" content="${escapeHtml(content.site.canonicalUrl)}harness/assets/brand/project-new-shoes-icon-512.png">`,
     `    <link rel="canonical" href="${prefix}">`,
-    `    <link rel="help" type="text/plain" href="${prefix}llms.txt" title="Project New Shoes LLM index">`,
-    `    <link rel="alternate" type="text/markdown" href="${prefix}project.md" title="Project New Shoes complete text guide">`,
-    `    <link rel="alternate" type="application/json" href="${prefix}project-info.json" title="Project New Shoes machine-readable facts">`,
+    `    <link rel="help" type="text/plain" href="${prefix}llms.txt" title="${escapeHtml(content.site.name)} LLM index">`,
+    `    <link rel="alternate" type="text/markdown" href="${prefix}project.md" title="${escapeHtml(content.site.name)} complete text guide">`,
+    `    <link rel="alternate" type="application/json" href="${prefix}project-info.json" title="${escapeHtml(content.site.name)} machine-readable facts">`,
     '    <script type="application/ld+json">',
     ...structured.split("\n").map((line) => `      ${line}`),
     "    </script>",
@@ -368,7 +368,7 @@ export function renderProjectSummary(content, { prefix }) {
     '      <section class="project-summary" aria-labelledby="project-summary-title">',
     `        <h2 id="project-summary-title">${escapeHtml(content.site.heroTitle)}</h2>`,
     `        <p>${escapeHtml(content.site.heroSummary)}</p>`,
-    `        <p><a href="${prefix}project.md">Read the complete project and setup guide</a> · <a href="${prefix}llms.txt">LLM text index</a> · <a href="${prefix}project-info.json">Machine-readable facts</a> · <a href="${escapeHtml(content.site.repositoryUrl)}">Source and issues</a></p>`,
+    `        <p><a href="${prefix}project.md">Read the complete project and setup guide</a> · <a href="${prefix}llms.txt">LLM text index</a> · <a href="${prefix}project-info.json">Machine-readable facts</a> · <a href="${escapeHtml(content.site.repositoryUrl)}">Source repository</a></p>`,
     "      </section>",
   ].join("\n");
 }

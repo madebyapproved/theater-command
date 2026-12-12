@@ -546,7 +546,7 @@ try {
   await context.close();
 
   const githubContext = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1024, height: 768 } });
-  await githubContext.route("https://github.com/Agusx1211/NewShoes", (route) => route.fulfill({
+  await githubContext.route("https://github.com/madebyapproved/theater-command", (route) => route.fulfill({
     status: 200, contentType: "text/html", body: "<!doctype html><title>Project New Shoes on GitHub</title>",
   }));
   const githubPage = await githubContext.newPage();
@@ -554,7 +554,7 @@ try {
   await githubPage.locator('#setupWindow [data-window-action="close"]').click();
   const githubShortcut = githubPage.locator("[data-github-shortcut]");
   await githubShortcut.waitFor({ state: "visible" });
-  assert.equal(await githubShortcut.getAttribute("href"), "https://github.com/Agusx1211/NewShoes");
+  assert.equal(await githubShortcut.getAttribute("href"), "https://github.com/madebyapproved/theater-command");
   assert.equal(await githubShortcut.getAttribute("target"), "_blank");
   assert.equal(await githubShortcut.getAttribute("rel"), "noopener noreferrer");
   assert.equal(await githubShortcut.getByText("GitHub Repository", { exact: true }).isVisible(), true);
@@ -567,7 +567,7 @@ try {
     await popup.waitForLoadState("domcontentloaded");
     await new Promise((resolve) => setTimeout(resolve, 150));
     assert.equal(githubContext.pages().length, initialPages + 1, `${label} must add exactly one page`);
-    assert.equal(popup.url(), "https://github.com/Agusx1211/NewShoes");
+    assert.equal(popup.url(), "https://github.com/madebyapproved/theater-command");
     await popup.close();
   };
   await githubShortcut.focus();
@@ -581,7 +581,7 @@ try {
     isMobile: true,
     hasTouch: true,
   });
-  await mobileGithubContext.route("https://github.com/Agusx1211/NewShoes", (route) => route.fulfill({
+  await mobileGithubContext.route("https://github.com/madebyapproved/theater-command", (route) => route.fulfill({
     status: 200, contentType: "text/html", body: "<!doctype html><title>Project New Shoes on GitHub</title>",
   }));
   const mobileGithub = await mobileGithubContext.newPage();
@@ -594,7 +594,7 @@ try {
   await mobilePopup.waitForLoadState("domcontentloaded");
   await new Promise((resolve) => setTimeout(resolve, 150));
   assert.equal(mobileGithubContext.pages().length, 2, "one mobile tap must open exactly one tab");
-  assert.equal(mobilePopup.url(), "https://github.com/Agusx1211/NewShoes");
+  assert.equal(mobilePopup.url(), "https://github.com/madebyapproved/theater-command");
   await mobileGithubContext.close();
 
   const mobileContext = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 390, height: 844 }, isMobile: true });
@@ -649,7 +649,7 @@ try {
   await shortContext.close();
 
   const shutdownContext = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 800, height: 600 } });
-  await shutdownContext.route("https://github.com/Agusx1211/NewShoes", (route) => route.fulfill({
+  await shutdownContext.route("https://github.com/madebyapproved/theater-command", (route) => route.fulfill({
     status: 200, contentType: "text/html", body: "<!doctype html><title>Project source</title>",
   }));
   const shutdown = await shutdownContext.newPage();
@@ -661,7 +661,7 @@ try {
   });
   await shutdown.locator("#startButton").click();
   await shutdown.getByRole("button", { name: "Shut down" }).click();
-  await shutdown.waitForURL("https://github.com/Agusx1211/NewShoes");
+  await shutdown.waitForURL("https://github.com/madebyapproved/theater-command");
   assert.equal(closeAttempted, true);
   await shutdownContext.close();
 
@@ -683,7 +683,7 @@ try {
     mobileTaskbar: { phoneTaskbar, phoneTaskbarWithBrowserChrome, tabletTaskbar },
     presentation,
     steamFolderScan,
-    projectUrl: "https://github.com/Agusx1211/NewShoes",
+    projectUrl: "https://github.com/madebyapproved/theater-command",
   }, null, 2)}\n`);
 } finally {
   await browser.close();

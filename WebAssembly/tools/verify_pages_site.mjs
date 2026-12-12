@@ -211,12 +211,12 @@ if (!play.includes('rel="canonical" href="../"')
     || !play.includes('id="publicLegalNotice"') || !play.includes("Corresponding source")) {
   findings.push("harness/play.html: launcher About legal notice is missing");
 }
-if (!llms.startsWith("# Project New Shoes\n")
-    || !llms.includes("> Project New Shoes runs the original")
+if (!llms.startsWith("# Theater Command\n")
+    || !llms.includes("> Theater Command is developing an original standalone skirmish game.")
     || !llms.includes("## Start and understand")
-    || !llms.includes("https://newshoes.gg/project.md")
-    || !llms.includes("https://newshoes.gg/harness/build-info.json")
-    || !llms.includes("https://github.com/Agusx1211/NewShoes/issues")
+    || !llms.includes("https://madebyapproved.github.io/theater-command/project.md")
+    || !llms.includes("https://madebyapproved.github.io/theater-command/harness/build-info.json")
+    || !llms.includes("https://github.com/madebyapproved/theater-command/pulls")
     || !llms.includes("cannot choose local files")
     || llms.length > 12 * 1024) {
   findings.push("llms.txt: concise project discovery, agent boundary, or canonical links are invalid");
@@ -237,19 +237,19 @@ for (const section of [
 if (projectGuide.length < 10 * 1024
     || !projectGuide.includes("does not include retail game archives")
     || !projectGuide.includes("cannot play the canvas")
-    || !projectGuide.includes("https://newshoes.gg/harness/build-info.json")) {
+    || !projectGuide.includes("https://madebyapproved.github.io/theater-command/harness/build-info.json")) {
   findings.push("project.md: complete project, asset, agent-boundary, or deployed-build guidance is missing");
 }
 try {
   const projectInfo = JSON.parse(projectInfoText);
   if (projectInfo.schema !== "project-new-shoes/public-project/v1"
-      || projectInfo.site?.canonicalUrl !== "https://newshoes.gg/"
+      || projectInfo.site?.canonicalUrl !== "https://madebyapproved.github.io/theater-command/"
       || !Array.isArray(projectInfo.capabilities)
       || projectInfo.capabilities.some(({ status, reviewedAt, evidence }) => !status
         || !reviewedAt
         || !Array.isArray(evidence)
         || evidence.length === 0)
-      || projectInfo.publication?.deployedBuild !== "https://newshoes.gg/harness/build-info.json") {
+      || projectInfo.publication?.deployedBuild !== "https://madebyapproved.github.io/theater-command/harness/build-info.json") {
     throw new Error("required canonical project fields are missing");
   }
 } catch (error) {
@@ -271,16 +271,16 @@ try {
   findings.push(`public project source: validation failed (${error?.message ?? String(error)})`);
 }
 if (!/^User-agent: \*\nAllow: \/\n/m.test(robots)
-    || !robots.includes("Sitemap: https://newshoes.gg/sitemap.xml")
+    || !robots.includes("Sitemap: https://madebyapproved.github.io/theater-command/sitemap.xml")
     || robots.includes("Disallow:")) {
   findings.push("robots.txt: open crawl policy or canonical sitemap declaration is invalid");
 }
 for (const url of [
-  "https://newshoes.gg/",
-  "https://newshoes.gg/project.md",
-  "https://newshoes.gg/project-info.json",
-  "https://newshoes.gg/llms.txt",
-  "https://newshoes.gg/legal.html",
+  "https://madebyapproved.github.io/theater-command/",
+  "https://madebyapproved.github.io/theater-command/project.md",
+  "https://madebyapproved.github.io/theater-command/project-info.json",
+  "https://madebyapproved.github.io/theater-command/llms.txt",
+  "https://madebyapproved.github.io/theater-command/legal.html",
 ]) {
   if (!sitemap.includes(`<loc>${url}</loc>`)) findings.push(`sitemap.xml: missing canonical URL ${url}`);
 }
@@ -288,10 +288,10 @@ for (const [name, document] of [["launcher.html", launcher], ["harness/play.html
   try {
     const json = document.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
     const metadata = JSON.parse(json || "");
-    if (metadata?.name !== "Project New Shoes"
-        || metadata?.url !== "https://newshoes.gg/"
+    if (metadata?.name !== "Theater Command"
+        || metadata?.url !== "https://madebyapproved.github.io/theater-command/"
         || !metadata?.["@type"]?.includes("VideoGame")
-        || metadata?.softwareHelp !== "https://newshoes.gg/project.md"
+        || metadata?.softwareHelp !== "https://madebyapproved.github.io/theater-command/project.md"
         || !metadata?.dateModified) {
       throw new Error("required SoftwareApplication fields are missing");
     }
