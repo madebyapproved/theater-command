@@ -7,10 +7,10 @@
     "canonicalUrl": "https://madebyapproved.github.io/theater-command/",
     "repositoryUrl": "https://github.com/madebyapproved/theater-command",
     "issuesUrl": "https://github.com/madebyapproved/theater-command/pulls",
-    "shortDescription": "Theater Command is a standalone strategy game in development on the NewShoes WebAssembly port. This preview contains the inherited engine launcher.",
-    "description": "Theater Command is developing an original standalone skirmish game. The current NewShoes launcher still requires player-owned Generals and Zero Hour data to start the engine.",
-    "heroTitle": "Theater Command engine preview",
-    "heroSummary": "Explore the NewShoes launcher. The standalone map, units and interface are still planned. Only the legacy game path accepts owned game files.",
+    "shortDescription": "Play Ridge Line, an original single-player Theater Command skirmish in your browser. No game files or installation needed.",
+    "description": "Theater Command includes Ridge Line, a standalone skirmish with original artwork and scenario rules. Its C++ simulation shares the NewShoes WebAssembly build. The separate legacy launcher still requires owned game files.",
+    "heroTitle": "Theater Command • Ridge Line",
+    "heroSummary": "Build a factory, deploy armor and defend your base in an original browser skirmish. Select Play Theater Command to start without importing files.",
     "agentBoundary": "A text agent cannot play the canvas, cannot choose local files and cannot grant browser permissions by reading these pages. Optional control requires separate setup by the operator."
   },
   "legal": {
@@ -27,7 +27,7 @@
       "summary": "The inherited launcher offers game folder and disc image import.",
       "reviewedAt": "2026-12-12",
       "details": [
-        "The archive inventory covers both titles. The worker validates the selected data and stores archives in the Origin Private File System (OPFS). This route is separate from the planned standalone game."
+        "The archive inventory covers both titles. The worker validates the selected data and stores archives in the Origin Private File System (OPFS). This route is separate from Ridge Line."
       ],
       "evidence": [
         "WebAssembly/harness/launcher-asset-manager.mjs",
@@ -144,7 +144,7 @@
       "summary": "The inherited map manager includes a package importer.",
       "reviewedAt": "2026-12-12",
       "details": [
-        "Installing a custom map does not supply missing engine data. The first original Theater Command map is still planned."
+        "The legacy map manager uses engine data. Ridge Line has its own procedural map and does not import external maps."
       ],
       "evidence": [
         "WebAssembly/harness/custom-map-manager-ui.mjs",
@@ -210,21 +210,25 @@
     },
     {
       "id": "standalone-skirmish",
-      "name": "Standalone Theater Command",
-      "status": "planned",
-      "summary": "The goal is a free browser skirmish with original data and artwork.",
+      "name": "Ridge Line",
+      "status": "in_testing",
+      "summary": "Play an original 3D strategy scenario without retail game data.",
       "details": [
-        "The first playable test will use an original map, a selectable command center, a construction dozer and a tank. It must start in a clean browser without retail files."
+        "Build a vehicle factory, collect supplies, issue group orders and defeat the opposing headquarters. A computer opponent sends regular waves. Restart after victory or defeat.",
+        "This scenario uses original C++ rules inside cnc-port with a Three.js renderer and its own controls. Full native skirmish parity and original data for the legacy engine remain future work."
       ],
       "reviewedAt": "2026-12-12",
       "evidence": [
-        "docs/THEATER_COMMAND.md",
-        "docs/PROJECT_STATUS.md"
+        "WebAssembly/src/theater_ridge.cpp",
+        "WebAssembly/pages/ridge.mjs",
+        "WebAssembly/pages/field.mjs",
+        "WebAssembly/tools/ridge_test.cpp",
+        "WebAssembly/harness/ridge_browser_smoke.mjs"
       ]
     }
   ],
   "requirements": {
-    "intro": "Use a recent desktop Chromium browser for the preview. The following features are needed for the legacy engine path. Other browsers and devices need separate validation.",
+    "intro": "Use a current desktop Chromium browser with WebGL 2 and shared memory. Only legacy import requires file selection and storage for game archives.",
     "platform": [
       "WebAssembly and WebAssembly threads.",
       "SharedArrayBuffer through a cross-origin-isolated page.",
@@ -240,8 +244,9 @@
     ]
   },
   "setup": [
-    "Open https://madebyapproved.github.io/theater-command/ and allow the initial reload. Expect NewShoes branding in the inherited desktop.",
-    "Stop at the launcher to inspect the preview. There is no standalone match yet.",
+    "Open https://madebyapproved.github.io/theater-command/ridge.html and allow the first service worker reload. Select Start skirmish.",
+    "Choose Factory, then place the building on clear ground to the right of your base. Select the completed factory to produce armor. Press F to select combat vehicles and Q to attack the red headquarters.",
+    "The following steps apply only to the separate legacy launcher. Skip them for Ridge Line.",
     "Choose Add Game Folder for a complete English installation. If the browser cannot grant access to a protected Steam folder, use the launcher's compatibility folder picker.",
     "Alternatively, choose Add Disc Images and select the complete Generals and Zero Hour media set together. Do not select only one disc from a multi-disc release.",
     "Review the detected source. Choose whether to retain source permission when the browser supports it and whether to install the validated runtime into browser storage.",
@@ -260,7 +265,7 @@
     ]
   },
   "limitations": [
-    "There is no validated standalone Theater Command build. The NewShoes desktop retains upstream branding and links.",
+    "Ridge Line is a single original scenario with simplified movement and an independent control scheme. It has no saves, multiplayer or faction selection.",
     "A successful launcher test does not validate retail gameplay, performance, controls or compatibility with particular packages.",
     "Optional online services are inherited from upstream. Availability and compatibility on this domain are unverified.",
     "Use the fork status document and pull requests for progress. Upstream documentation describes the base port."
@@ -280,12 +285,13 @@
     },
     {
       "problem": "The launcher asks for game files",
-      "answer": "This is expected for the inherited engine. You can inspect the launcher without files. Wait for the standalone milestone to play with original content."
+      "answer": "The file picker belongs to the optional legacy launcher. For standalone play, open https://madebyapproved.github.io/theater-command/ridge.html directly."
     }
   ],
   "architecture": {
     "paragraphs": [
-      "The shipping runtime starts the C++ engine on an Emscripten pthread. The worker owns the blocking engine update loop, an OffscreenCanvas, the WebGL2 renderer, and synchronous OPFS access handles. The main browser realm owns the launcher desktop, file selection, settings, input forwarding, Web Audio nodes, movie preparation, device transfer, issue capture, and WebRTC discovery and transport bridges."
+      "Ridge Line calls the C++ scenario exports in cnc-port at a fixed simulation step. The browser handles controls, graphics and sound. It does not initialize the retail data path.",
+      "The legacy launcher starts the C++ engine on an Emscripten pthread. The worker owns the blocking engine update loop, an OffscreenCanvas, the WebGL2 renderer, and synchronous OPFS access handles. The main browser realm owns the launcher desktop, file selection, settings, input forwarding, Web Audio nodes, movie preparation, device transfer, issue capture, and WebRTC discovery and transport bridges."
     ],
     "mappings": [
       "Direct3D 8 and shipped shader model 1.1 behavior to WebGL2 and GLSL ES.",
@@ -296,6 +302,12 @@
     ]
   },
   "resources": [
+    {
+      "name": "Play Ridge Line",
+      "url": "https://madebyapproved.github.io/theater-command/ridge.html",
+      "description": "Standalone skirmish. No game files required.",
+      "sitemap": true
+    },
     {
       "name": "Engine preview",
       "url": "https://madebyapproved.github.io/theater-command/",
@@ -391,14 +403,14 @@
     }
   ],
   "agentGuidance": [
-    "Describe the current release as an engine preview. The original standalone game is planned.",
+    "Direct players to https://madebyapproved.github.io/theater-command/ridge.html for standalone play. Distinguish its original rules from the separate legacy engine launcher.",
     "Never request retail files, credentials or product keys. Local file selection requires user interaction.",
     "Check the deployed commit and the fork status before making capability claims. Upstream tests and plans do not prove a feature works here."
   ],
   "faq": [
     {
       "question": "Can I play Theater Command now?",
-      "answer": "The standalone game is still in development. The existing launcher targets the original engine and requires owned game data for gameplay."
+      "answer": "Yes. Open https://madebyapproved.github.io/theater-command/ridge.html for Ridge Line. No retail files are needed. The full native conversion remains in development."
     },
     {
       "question": "Which build is this?",

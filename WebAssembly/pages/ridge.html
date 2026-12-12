@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc456' d='M16 0L32 16L16 32L0 16Z'/%3E%3C/svg%3E"
+    />
+    <title>Ridge Line • Theater Command</title>
+    <script src="./coi-direct.js"></script>
+    <link rel="stylesheet" href="./ridge.css" />
+  </head>
+  <body class="cover">
+    <main id="field" aria-label="Ridge Line battlefield"></main>
+    <div id="drag"></div>
+    <header>
+      <b><i>◈</i> THEATER COMMAND</b>
+      <span id="timer">00:00</span><span id="wave"></span>
+      <strong id="money"></strong><button id="pause">Ⅱ　Pause</button>
+    </header>
+    <div id="notice" role="status"></div>
+    <footer>
+      <section id="radar">
+        <h3>TACTICAL MAP <small>N ↑</small></h3>
+        <canvas
+          width="368"
+          height="232"
+          id="map"
+          aria-label="Click map to pan"
+        ></canvas>
+      </section>
+      <section id="readout">
+        <h3 id="label"></h3>
+        <div id="photo"></div>
+        <div class="track"><div id="hp"></div></div>
+        <div id="info"></div>
+      </section>
+      <section id="orders">
+        <h3>COMMANDS</h3>
+        <div id="actions"></div>
+      </section>
+      <section id="mission">
+        <h3>RIDGE LINE</h3>
+        <div id="goal">Destroy the red headquarters.</div>
+        <p id="intel"></p>
+        <button id="home">⌂　Base</button>
+        <button id="army">▥　All armor</button>
+      </section>
+    </footer>
+    <aside id="menu">
+      <article>
+        <h4><i>◈</i>　 THEATER COMMAND　 /　01</h4>
+        <h1 id="title">RIDGE LINE</h1>
+        <h2 id="objective">Destroy the red headquarters. Protect yours.</h2>
+        <p id="brief">
+          Your supply truck earns credits automatically. Order the dozer to
+          build a factory, then deploy reinforcements before enemy waves break
+          through.
+        </p>
+        <div class="keys">
+          <b>Left click / drag</b> Select units<br /><b>Right click</b> Move or
+          attack<br /><b>WASD / wheel</b> Pan or zoom<br /><b>F / Q</b> Select
+          armor / strike HQ
+        </div>
+        <button id="start" disabled>Loading battlefield…</button>
+        <button id="restart" hidden>Restart</button>
+        <small id="version"
+          >Standalone scenario · Original controls and rules</small
+        >
+      </article>
+      <div id="legal">
+        Modified GPLv3 software · No warranty　<a href="./legal.html">Notices</a
+        >　<a href="__PAGES_SOURCE_URL__">Source</a>　<a href="./"
+          >Legacy launcher</a
+        >
+      </div>
+    </aside>
+    <script type="module" src="./ridge.mjs"></script>
+  </body>
+</html>

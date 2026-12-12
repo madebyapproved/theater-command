@@ -212,7 +212,8 @@ if (!play.includes('rel="canonical" href="../"')
   findings.push("harness/play.html: launcher About legal notice is missing");
 }
 if (!llms.startsWith("# Theater Command\n")
-    || !llms.includes("> Theater Command is developing an original standalone skirmish game.")
+    || !llms.includes("> Theater Command includes Ridge Line, a standalone skirmish")
+    || !llms.includes("https://madebyapproved.github.io/theater-command/ridge.html")
     || !llms.includes("## Start and understand")
     || !llms.includes("https://madebyapproved.github.io/theater-command/project.md")
     || !llms.includes("https://madebyapproved.github.io/theater-command/harness/build-info.json")

@@ -3,7 +3,7 @@
 ## Theater Command fork
 
 Read [the project brief](docs/THEATER_COMMAND.md) and [current status](docs/PROJECT_STATUS.md)
-before work. Update status with evidence, commit and build links, open risks and the
+before work. [Ridge Line](docs/RIDGE_LINE.md) is the approved standalone scenario in the shared cnc-port build. Keep its rules distinct from full native conversion claims. Update status with evidence, commit and build links, open risks and the
 next action at each handoff. The brief governs original content and product goals.
 The NewShoes project state below describes the inherited engine only.
 

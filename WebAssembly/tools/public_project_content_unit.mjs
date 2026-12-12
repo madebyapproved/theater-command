@@ -18,7 +18,7 @@ validatePublicProjectContent(current, { now: new Date("2026-08-01T12:00:00Z") })
 const generated = renderGeneratedProjectFiles(current);
 assert.equal(current.site.canonicalUrl, "https://madebyapproved.github.io/theater-command/");
 assert.equal(current.site.repositoryUrl, "https://github.com/madebyapproved/theater-command");
-assert.equal(current.capabilities.find(({ id }) => id === "standalone-skirmish")?.status, "planned");
+assert.equal(current.capabilities.find(({ id }) => id === "standalone-skirmish")?.status, "in_testing");
 for (const file of ["project.md", "llms.txt"]) {
   assert.ok(generated[file].includes(current.site.agentBoundary), file);
   assert.ok(generated[file].includes(`${current.site.canonicalUrl}harness/build-info.json`), file);

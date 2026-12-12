@@ -145,6 +145,9 @@ for (const name of PAGES_HARNESS_FILES) {
   }
 }
 
+await copyRegularFile(join(wasmRoot, "node_modules/three/build/three.module.min.js"), join(outputRoot, "three.module.min.js"));
+await copyRegularFile(join(wasmRoot, "node_modules/three/LICENSE"), join(outputRoot, "three-LICENSE.txt"));
+
 for (const name of PAGES_DEPENDENCY_FILES) {
   await copyRegularFile(
     join(wasmRoot, "node_modules/7z-wasm", basename(name)),

@@ -4,6 +4,10 @@ export const PAGES_TEMPLATE_FILES = Object.freeze([
   "coi-serviceworker.js",
   "index.html",
   "legal.html",
+  "ridge.html",
+  "ridge.css",
+  "ridge.mjs",
+  "field.mjs",
 ]);
 
 export const PAGES_GENERATED_PROJECT_FILES = Object.freeze([
@@ -147,6 +151,8 @@ export const PAGES_ROOT_LAUNCHER_FILES = Object.freeze([
 
 export const PAGES_OUTPUT_FILES = Object.freeze([
   ".nojekyll",
+  "three.module.min.js",
+  "three-LICENSE.txt",
   "LICENSE.md",
   ...PAGES_TEMPLATE_FILES,
   ...PAGES_GENERATED_PROJECT_FILES,

@@ -178,7 +178,7 @@ function evidenceUrl(content, path) {
 
 export function renderLlmsText(content) {
   const resources = Object.fromEntries(content.resources.map((resource) => [resource.name, resource]));
-  const primary = ["Engine preview", "Complete project guide", "Machine-readable project facts", "Deployed build metadata", "License and notices"];
+  const primary = ["Play Ridge Line", "Engine preview", "Complete project guide", "Machine-readable project facts", "Deployed build metadata", "License and notices"];
   const official = ["Source repository", "Pull requests", "Project status", "Release changelog", "Architecture", "Asset setup"];
   return [
     `# ${content.site.name}`,

@@ -4968,6 +4968,7 @@ set_source_files_properties("${GAMEENGINE_GAMECLIENT_DIR}/DrawGroupInfo.cpp" PRO
 )
 
 add_executable(cnc-port
+  src/theater_ridge.cpp
   src/wasm_browser_boundary_shims.cpp
   src/wasm_archive_probe.cpp
   src/wasm_benchmark_shim.cpp
